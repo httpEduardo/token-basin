@@ -1,0 +1,18 @@
+[
+  {
+    "id": "system",
+    "text": "You are a helpful analyst. Keep answers short, structured, and grounded."
+  },
+  {
+    "id": "memory",
+    "text": "Project: Forecast demand for regional stores. Constraints: no external APIs."
+  },
+  {
+    "id": "user",
+    "text": "Summarize last quarter sales trends and propose two experiments for Q2."
+  },
+  {
+    "id": "context",
+    "text": "Data: Sales peaked in week 7, plateaued in week 9, and dipped after week 10 due to stockouts. Promotions lifted conversion by 12 percent. Top categories: beverages, snacks."
+  }
+]
