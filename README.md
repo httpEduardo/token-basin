@@ -1,31 +1,38 @@
-# Token Basin
+# Prompt Token Budgeter
 
-Token Basin is a CLI planner that assigns token budgets across prompt sections.
+![TypeScript](https://img.shields.io/badge/TypeScript-5%2B-3178C6?logo=typescript&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-blue.svg)
+
+**Fit prompt sections into a token budget.**
+
+Prompt Token Budgeter estimates token counts for labeled text sections and trims them to fit a target budget. Use it to prepare structured prompts while keeping the most useful context available.
 
 ## Quick start
 
 ```bash
 npx tsc --project tsconfig.json
-node dist/app.js --input sections.json --budget 280 --reserve 40
+node dist/prompt_token_budgeter.js --input sections.json --budget 280 --reserve 40
 ```
 
-## Features
-
-- Estimates token counts with a lightweight tokenizer.
-- Allocates remaining budget proportionally or greedily.
-- Emits a trimmed JSON output for downstream prompt assembly.
-
-## Example
+Choose how the available space is shared and optionally save the result:
 
 ```bash
-node dist/app.js --input sections.json --budget 320 --reserve 40 --strategy proportional --output plan.json
+node dist/prompt_token_budgeter.js --input sections.json --budget 320 --reserve 40 --strategy proportional --output plan.json
 ```
 
-## Options
+## Input format
 
-- `--input`: Path to JSON array with `{ id, text }`.
-- `--budget`: Total token budget.
-- `--reserve`: Tokens reserved for tool outputs or model responses.
-- `--strategy`: `proportional` or `greedy`.
-- `--min-keep`: Minimum tokens per section.
-- `--output`: Write trimmed sections as JSON.
+Provide a JSON array of sections:
+
+```json
+[
+  { "id": "system", "text": "Keep answers short and structured." },
+  { "id": "context", "text": "Sales peaked in week seven." }
+]
+```
+
+The tokenizer is a lightweight estimate, not an exact count for a specific language model. Check the final prompt with the model's tokenizer before relying on a strict limit.
+
+## License
+
+[MIT](LICENSE)
